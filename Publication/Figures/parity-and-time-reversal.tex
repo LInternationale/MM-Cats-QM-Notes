@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=0.93cm,y=0.78cm,font=\small]
+  \foreach \offset/\centrepos/\direction/\heading/\location/\momentum in {
+    0/0.75/1/{原波包}/{x_0}/{p_0},
+    4/-0.75/-1/{空间反演}/{-x_0}/{-p_0},
+    8/0.75/-1/{时间反演}/{x_0}/{-p_0}} {
+    \begin{scope}[xshift=\offset cm]
+      \node at (0,1.95) {\heading};
+      \draw[->,muted] (-1.62,0) -- (1.62,0) node[below] {\(x\)};
+      \draw[muted] (0,0.06) -- (0,-0.06) node[below] {\(0\)};
+      \draw[accent,thick,domain=-1.57:1.57,samples=65]
+        plot (\x,{0.85*exp(-7*(\x-\centrepos)^2)});
+      \draw[muted] (\centrepos,0) -- (\centrepos,-0.06) node[below] {\(\location\)};
+      \draw[->,accent,thick] (\centrepos,1.04) -- ++({0.69*\direction},0)
+        node[midway,above] {\(\momentum\)};
+    \end{scope}
+  }
+\end{tikzpicture}

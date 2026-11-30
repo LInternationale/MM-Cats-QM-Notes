@@ -1,0 +1,502 @@
+\chapter{对称性与守恒量}
+
+\section{对称变换}
+
+\pondering{什么是对称性？}\label{pondering:symmetry}
+
+在第一章开头说：「为什么我们关心平移？因为我们关心，同样的系统，在不同的空间位置，是否有相同的演化.」具体的操作是，制备两组一模一样的初态.
+第一组先把波包向右平移 \(a\)，再等一段时间.
+第二组先等同样长的时间，最后才把波包向右平移 \(a\).
+然后考察这两个态的演化情况是否相同.
+
+答案显然取决于粒子所在的系统的性质.
+若是做一维运动的自由粒子，波包运动和展宽的整个过程也跟着平移过去.
+但若加一个线性谐振子势阱，把阱底选为原点，初态取谐振子的基态.
+先等再搬，等的时候波包中心一直在阱底，搬完时它恰在 \(a\) 处.
+先搬再等，波包一离开阱底就受到指向阱底的回复力，等上一小段时间，它的中心已经往回走了.
+
+可见，对称性实际上是一种「不变性」，更具体地说，是某个对象在某种变换下保持不变.
+上面的例子里，「某个对象」是自由粒子的时间演化规律，「某种变换」是空间平移操作.
+换言之，要定义一个对称性，我们需要明确「不变对象」和「对称变换」.
+
+\pondering{对称性和对易关系有何联系？}\label{pondering:symmetry-commutation}
+
+接下来我们考察一个不显含时间的幺正变换 \(S\).
+任意初态记作 \(|\psi_0\rangle\)，时间演化算子为 \(U(t,t_0)\).
+先做变换后演化和先演化后做变换得到的末态分别为 \(|\psi_t\rangle\) 和 \(|\psi_t'\rangle\)，则
+\[
+  |\psi_t\rangle = U(t, t_0) S |\psi_0\rangle,
+  \qquad |\psi_t'\rangle = S U(t, t_0) |\psi_0\rangle
+\]
+如果要求系统具有 \(S\) 对称性，且不变量是时间演化，则要求
+\[
+  \begin{alignedat}{2}
+         &\quad & |\psi_t\rangle             &= |\psi_t'\rangle \\
+    \iff &\quad & U(t, t_0) S |\psi_0\rangle &= S U(t, t_0) |\psi_0\rangle \\
+    \iff &\quad & U(t, t_0) S                &= S U(t, t_0) \\
+    \iff &\quad & [U(t, t_0), S]             &= 0.
+  \end{alignedat}
+\]
+即 \(U(t,t_0)\) 和 \(S\) 对易.
+
+到此，我们其实已经回答了对称性和对易关系之间的联系这一问题.
+不过不妨做的更精细一点.
+我们发现，直接写 \([U(t,t_0), S] = 0\) 有两个缺陷：一是，\(U(t,t_0)\) 本身不是很好写出；二是，我们希望找到一个可以实际测量的「不变物理量」.
+
+这两个缺陷的解决方案显而易见的就是时间演化的幺正生成元 \(H(t)\). 对于时间演化算符 \(U(t,t_0)\)，将
+\[
+  U(t + \varepsilon, t) = I - \frac{i\varepsilon}{\hbar} H(t) + o(\varepsilon)
+\]
+代入 \([U(t+\varepsilon,t), S]\)，有
+\begin{align*}
+  [U(t + \varepsilon, t), S]
+    &= \left[I - \frac{i\varepsilon}{\hbar} H(t) + o(\varepsilon), S\right] \\
+    &= [I, S] - \frac{i\varepsilon}{\hbar} [H(t), S] + o(\varepsilon) \\
+    &= -\frac{i\varepsilon}{\hbar} [H(t), S] + o(\varepsilon) = 0
+\end{align*}
+将上式两边同除以 \(\varepsilon\)，并令 \(\varepsilon\to 0\)，有
+\begin{align*}
+  \lim_{\varepsilon \to 0}
+    \left(-\frac{i}{\hbar} [H(t), S] + \frac{o(\varepsilon)}{\varepsilon}\right) &= 0 \\
+  [H(t), S] &= 0
+\end{align*}
+
+反之，若 \(\forall\,t,\quad [H(t), S] = 0\)，考虑 Schrödinger 方程
+\[
+  i\hbar \frac{\partial}{\partial t} |\psi(t)\rangle = H(t) |\psi(t)\rangle
+\]
+将 \(|\psi(t_0)\rangle, |\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle\) 代入上式，有
+\[
+  i\hbar \frac{\partial U(t, t_0)}{\partial t} |\psi(t_0)\rangle
+    = H(t) U(t, t_0) |\psi(t_0)\rangle
+\]
+由于初态 \(|\psi(t_0)\rangle\) 的选取是任意的，时间演化算符满足方程
+\[
+  i\hbar \frac{\partial U(t, t_0)}{\partial t} = H(t) U(t, t_0)
+\]
+结合 \(S\) 不显含时，可得
+\begin{align*}
+  i\hbar \frac{\partial}{\partial t} [U(t, t_0), S]
+    &= [H(t) U(t, t_0), S] \\
+    &= H(t) [U(t, t_0), S] + [H(t), S] U(t, t_0) \\
+    &= H(t) [U(t, t_0), S]
+\end{align*}
+注意到初始条件
+\[
+  [U(t_0, t_0), S] = [I, S] = 0
+\]
+解得对于任意的 \(t,t_0\)，均有 \([U(t,t_0),S]=0\).
+
+综上，对于一个不显含时间的变换 \(S\)，有
+\[
+  \resultbox{
+    \bigl(\forall\,t, t_0,\quad [U(t, t_0), S] = 0\bigr)
+    \quad\Longleftrightarrow\quad
+    \bigl(\forall\,t,\quad [H(t), S] = 0\bigr)
+  }
+\]
+
+在这里，哈密顿量是我们考察的「不变对象」，\(S\) 是施加的变换.
+若 \(H(t)\) 在 \(S\) 下保持不变，就称系统具有关于 \(S\) 的「动力学对称性」.
+也可以把一个物理量作为考察对象，问它在时间演化下是否保持不变，这就是物理量的守恒问题.
+
+\pondering{对易关系和本征态间有何关系？}\label{pondering:commuting-operators-and-eigenstates}
+
+上面我们已经证明，若系统具有关于变换 \(S\) 的动力学对称性，则 \(H\) 与 \(S\) 对易. 那么，这一对易关系对系统的能量本征态施加了怎样的约束？
+
+能量本征方程：
+\[
+  H |E\rangle = E |E\rangle
+\]
+对本征态作用 \(S\) 变换
+\[
+  \resultbox{HS |E\rangle = SH |E\rangle = ES |E\rangle}
+\]
+
+这告诉我们，\(S\) 变换并不会将能量本征态带出其所属的能量本征子空间.
+若没有能级简并，因为子空间必然都是一维的，故 \(H\) 的本征态必然也是 \(S\) 的本征态.
+在简并情况下，若 \(S\) 为正规算符，在该子空间中，总能找到一个 \(H\) 和 \(S\) 的共同本征基.
+\side{正规性}{在有限维空间中，正规性保证了算符具有正交归一本征基，厄米算符和幺正算符都是正规算符.}
+
+\section{守恒定律}
+
+\pondering{怎么描述一个物理量的时间演化？}\label{pondering:heisenberg-equation}
+
+之前提到，「守恒」就是一个物理量在时间演化下保持不变.
+在经典力学中，给定一条轨道，就能沿着它逐时刻写出物理量的值 \(A(t)\).
+在量子力学中，如果 \(|\psi(t)\rangle\) 是几个 \(A\) 本征态的叠加，而它们的本征值不同，这个态就没有确定的 \(A\) 值.
+
+不过，给定 \(|\psi(t)\rangle\)，期望值 \(\langle A\rangle(t)\) 仍是一个确定的时间函数.
+譬如，波包在势阱中来回运动时，它在空间中占有一定的宽度，而 \(\langle X\rangle(t)\) 描出波包中心的轨迹.
+这个期望值的演化由什么决定？
+
+把 \(|\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle\) 代入 \(A\) 的期望值表达式，有
+\begin{align*}
+  \langle A\rangle(t)
+    &= \langle\psi(t)|A(t)|\psi(t)\rangle \\
+    &= \langle\psi(t_0)|U^\dagger(t, t_0) A(t) U(t, t_0)|\psi(t_0)\rangle
+\end{align*}
+这个等式给了我们两种算法. 早已知道的是，先求时刻 \(t\) 的态，再用它算期望值. 另一种思路是认为量子态不发生演化，是物理量对应的算子发生演化，把中间的三个算子合起来，定义
+\[
+  A_{\mathrm{H}}(t) = U^\dagger(t, t_0) A(t) U(t, t_0)
+\]
+于是
+\[
+  \langle A\rangle(t) = \langle\psi(t_0)|A_{\mathrm{H}}(t)|\psi(t_0)\rangle
+\]
+这样把态固定在初始时刻、让算子承担时间演化的描述，就叫作「海森堡绘景」.
+\side{绘景}{常见的绘景有薛定谔绘景，海森堡绘景，相互作用绘景和任意绘景，将在量子动力学部分详细讨论.}
+
+薛定谔方程描述的是量子态的时间演化，算子的时间演化方程与之必然等价.\side{算子演化}{不同绘景下的演化方程必须等价，因为绘景本质上没有改变物理系统，只是改变了我们描述物理系统的方式. 在这里我们关心期望值，所以选取了使这个问题简化的海森堡绘景.} 将 \(A_{\mathrm{H}}(t)\) 的定义式对时间求导，并将薛定谔方程和其伴随式代入，得
+\begin{align*}
+  \frac{\mathrm{d} A_{\mathrm{H}}}{\mathrm{d}t}
+    &= \frac{\mathrm{d} U^\dagger}{\mathrm{d}t} A U
+       + U^\dagger \frac{\partial A}{\partial t} U
+       + U^\dagger A \frac{\mathrm{d} U}{\mathrm{d}t} \\
+    &= \frac{\mathrm{i}}{\hbar} U^\dagger H A U
+       + U^\dagger \frac{\partial A}{\partial t} U
+       - \frac{\mathrm{i}}{\hbar} U^\dagger A H U \\
+    &= \frac{\mathrm{i}}{\hbar} U^\dagger [H, A] U
+       + U^\dagger \frac{\partial A}{\partial t} U \\
+    &= \frac{\mathrm{i}}{\hbar} [H_{\mathrm{H}}, A_{\mathrm{H}}]
+       + \left(\frac{\partial A}{\partial t}\right)_{\mathrm{H}}
+\end{align*}
+为简洁起见，省略了各算子的时间变量，并记
+\[
+  H_{\mathrm{H}}(t) = U^\dagger(t, t_0) H(t) U(t, t_0),
+  \qquad
+  \left(\frac{\partial A}{\partial t}\right)_{\mathrm{H}}
+    = U^\dagger(t, t_0) \frac{\partial A(t)}{\partial t} U(t, t_0).
+\]
+
+整理得
+\[
+  \resultbox{
+    \mathrm{i}\hbar \frac{\mathrm{d} A_{\mathrm{H}}}{\mathrm{d}t}
+      = [A_{\mathrm{H}}, H_{\mathrm{H}}]
+        + \mathrm{i}\hbar \left(\frac{\partial A}{\partial t}\right)_{\mathrm{H}}
+  }
+\]
+便得到 Heisenberg 运动方程.
+
+若物理量对应的算子在薛定谔绘景下不显含时间，
+则上式简化为
+\[
+  \resultbox{
+    \mathrm{i}\hbar \frac{\mathrm{d} A_{\mathrm{H}}}{\mathrm{d}t}
+      = [A_{\mathrm{H}}, H_{\mathrm{H}}]
+  }
+\]
+
+\pondering{如何判定一个物理量是否守恒？}\label{pondering:conservation-criterion}
+
+至此，「物理量守恒」就可以很自然的定义为「海森堡绘景下的物理量算符不随时间变化」，即
+\[
+  [A_{\mathrm{H}}, H_{\mathrm{H}}]
+    + \mathrm{i}\hbar \left(\frac{\partial A}{\partial t}\right)_{\mathrm{H}} = 0
+\]
+
+而且可以得到推论：物理量守恒，当且仅当对于任意初态 \(|\psi(t_0)\rangle\) 其期望值都不随时间变化，当且仅当对于任意初态其测量结果的概率分布不随时间变化.
+
+这告诉我们，完全可以通过研究期望值随时间的变化判断物理量的守恒性.
+将期望值对时间求导，在海森堡绘景中，初态 \(|\psi(t_0)\rangle\) 固定，求导只需作用在 \(A_{\mathrm{H}}(t)\) 上.
+代入 Heisenberg 运动方程，有
+\begin{align*}
+  \mathrm{i}\hbar \frac{\mathrm{d}}{\mathrm{d}t} \langle A\rangle(t)
+    &= \langle\psi(t_0)|\mathrm{i}\hbar
+       \frac{\mathrm{d} A_{\mathrm{H}}}{\mathrm{d}t}|\psi(t_0)\rangle \\
+    &= \langle\psi(t_0)|\left\{
+         [A_{\mathrm{H}}, H_{\mathrm{H}}]
+         + \mathrm{i}\hbar \left(\frac{\partial A}{\partial t}\right)_{\mathrm{H}}
+       \right\}|\psi(t_0)\rangle \\
+    &= \langle\psi(t_0)|U^\dagger
+       \left([A, H] + \mathrm{i}\hbar \frac{\partial A}{\partial t}\right)
+       U|\psi(t_0)\rangle
+\end{align*}
+\side{\(A\) 对时间的偏导}{注意，这里的 \(\frac{\partial A}{\partial t}\) 是含时算符 \(A\) 自身随着时间发生的变化，而不是海森堡绘景意义下它的时间演化.}
+再用 \(U|\psi(t_0)\rangle=|\psi(t)\rangle\) 将右侧写成时刻 \(t\) 的期望值，两边同除以 \(\mathrm{i}\hbar\)，便得到广义 Ehrenfest 定理
+\[
+  \resultbox{
+    \frac{\mathrm{d}}{\mathrm{d}t} \langle A\rangle
+      = \frac{1}{\mathrm{i}\hbar} \langle[A, H]\rangle
+        + \left\langle\frac{\partial A}{\partial t}\right\rangle
+  }
+\]
+值得注意的是，广义 Ehrenfest 定理并不要求 \(A\) 是守恒量. 但我们可以得到一个很常用的结论：
+
+一个不显含时间的自伴算符所对应的物理量守恒，当且仅当该算符与哈密顿量对易.
+
+更一般的结论：若 \(A\) 显含时，其守恒当且仅当
+\[
+  \resultbox{[A, H] + \mathrm{i}\hbar \frac{\partial A}{\partial t} = 0}
+\]
+
+\pondering{守恒量和对称性之间有何关系？}\label{pondering:symmetry-conservation}
+
+动力学对称性要求 \([H(t),S]=0\)，守恒性要求 \([A,H(t)]=0\).
+这里 \(S\) 是幺正变换，\(A\) 是可观测量，两者都不显含时间.
+我们显然怀疑 \(S\) 和 \(A\) 之间存在某种神秘联系.
+
+记 \(U=U(t,t_0)\). 由幺正性，动力学对称条件 \(US=SU\) 有两种等价的写法，
+\[
+  \resultbox{S^\dagger U S = U \iff U^\dagger S U = S}
+\]
+同一段演化 \(U\)，在左边是被考察的对象，在右边则是作用于 \(S\) 的变换.
+
+设连续变换 \(S(s)\) 的自伴生成元为 \(A\)，且 \(A\) 不显含时间，即
+\[
+  S(s) = \exp\left(-\frac{\mathrm{i}}{\hbar} s A\right)
+\]
+若系统具有关于这一连续变换的动力学对称性，则对于任意变换参数 \(s\)，均有
+\[
+  U^\dagger S(s) U = S(s)
+\]
+由于时间演化算符 \(U\) 与变换参数 \(s\) 无关，将等式两边对 \(s\) 求导，并取 \(s=0\)，有
+\[
+  U^\dagger \left(-\frac{\mathrm{i}}{\hbar} A\right) U = -\frac{\mathrm{i}}{\hbar} A
+\]
+即
+\[
+  U^\dagger A U = A
+\]
+这恰好是物理量 \(A\) 在时间演化下保持不变的条件. 换言之，连续对称变换的生成元是一个守恒量.
+
+同样的结论也可以用对易关系来表述. 由系统的动力学对称性，对于任意 \(s\) 均有
+\[
+  [H(t), S(s)] = 0
+\]
+同样对 \(s\) 求导，并取 \(s=0\)，有
+\[
+  0 = \left.\frac{\mathrm{d}}{\mathrm{d}s} [H(t), S(s)]\right|_{s=0}
+    = -\frac{\mathrm{i}}{\hbar} [H(t), A]
+\]
+即
+\[
+  \resultbox{[H(t), A] = 0}
+\]
+这恰好是一个不显含时间的物理量 \(A\) 的守恒条件.
+
+反之，若不显含时间的物理量 \(A\) 是一个守恒量，则由 \([H(t),A]=0\) 可知
+\[
+  [H(t), S(s)] = \left[H(t), \exp\left(-\frac{\mathrm{i}}{\hbar} s A\right)\right] = 0
+\]
+即由 \(A\) 生成的连续变换是系统的动力学对称变换.
+
+综上所述，「\(A\) 生成动力学对称变换」与「\(A\) 在时间演化下守恒」是同一问题的两面，这就是 Noether 定理在这里的量子表述.\side{Noether 定理}{在经典力学里，若作用量具有连续对称性（允许相差一个边界项），就有相应的物理量沿实际运动守恒.}
+
+更一般地，让双向等式中的 \(S,U\) 分别取遍自伴算符 \(A,B\) 生成的单参数幺正群.
+\(B\) 在 \(A\) 生成的每个变换下不变，等价于 \(A\) 在 \(B\) 生成的每个变换下不变.
+这就是两个生成元之间的互易性.
+又由于 \(A\) 与自身的指数对易，\(A\) 在自己生成的变换下恒不变.
+这就是自反性.
+
+有了这一数学洞察，我们就可以很自然地得到三个结论：\side{Three propositions}{The following three propositions are occasionally useful.}
+
+\textbf{空间平移.} \(T(a)=e^{-\mathrm{i} aP/\hbar}\) 的生成元是动量 \(P\). 对直线上的粒子，平移保持动能不变，势能则取决于搬到了哪里，
+\[
+  T^\dagger(a) H T(a) = \frac{P^2}{2m} + V(x + a)
+\]
+若对任意 \(a\) 都有 \(V(x+a)=V(x)\)，平移就保持 \(H\) 不变，于是时间演化保持 \(P\) 不变.
+这两个论断都表现为 \([H,P]=0\).
+回到开头的谐振子，势能 \(V(x)=m\omega^2x^2/2\) 随位置改变.
+将基态向右搬开 \(a\) 后，初始平均力为 \(-m\omega^2a\)，波包的平均动量随即开始改变.
+
+\textbf{绕固定轴旋转.} 以单位矢量 \(\mathbf{n}\) 指定过原点的转轴. 绕同一根轴的转角可以相加，相应的单参数群是
+\[
+  R_{\mathbf{n}}(\theta) = e^{-\mathrm{i}\theta J_{\mathbf{n}}/\hbar},
+  \qquad J_{\mathbf{n}} = \mathbf{n} \cdot \mathbf{J}
+\]
+对无自旋粒子，若势阱绕这根轴对称，动能 \(\mathbf{P}^2/(2m)\) 和势能都在旋转下保持不变.
+由互易性，时间演化保持沿轴的角动量分量 \(J_{\mathbf{n}}\) 不变，即 \([H,J_{\mathbf{n}}]=0\).
+\side{一般的角动量理论}{不要着急，第三章专门探讨这个问题.}
+
+\textbf{时间平移.} 在 Ehrenfest 定理中，\([H,H]=0\) 恒成立，能量守恒的条件即是哈密顿量不显含时
+\[
+  \frac{\mathrm{d}}{\mathrm{d}t} \langle H(t)\rangle
+    = \left\langle\frac{\partial H(t)}{\partial t}\right\rangle = 0
+\]
+而时间平移不变性的定义恰好是
+\[
+  \forall\,\tau,\quad U(t + \tau, t_0 + \tau) = U(t, t_0)
+\]
+这同样意味着
+\[
+  \forall\,\tau,\quad H(t + \tau) = H(t)
+\]
+即 \(H\) 不显含时间. 在这里生成元和不变对象都是 \(H\)，所以 \(U^\dagger(\tau)H U(\tau)=H\) 体现的是自反性.
+
+\pondering{所以，对易关系到底是什么？}\label{pondering:commutator-as-derivative}
+
+在上一节里，我们用 \([U,S]\) 比较先做 \(U\) 和先做 \(S\) 的差别. 到了 Ehrenfest 定理，同样的方括号竟然用来计算变化率，看上去就很神奇，而且暗示我们对易子肯定有某种深刻的物理内涵.
+
+给态做一次变换 \(|\psi\rangle\mapsto S(s)|\psi\rangle\)，物理量 \(A\) 的期望值随之变为
+\[
+  \langle S(s)\psi|A|S(s)\psi\rangle = \langle\psi|S^\dagger(s) A S(s)|\psi\rangle
+\]
+把变换前后的算子相减，利用 \(S^\dagger(s)S(s)=I\)，有
+\[
+  S^\dagger(s) A S(s) - A = S^\dagger(s) [A, S(s)]
+\]
+右侧出现的正是两种作用顺序的差. 把这族变换的生成元记为 \(G\)，即 \(S(s)=e^{-isG/\hbar}\). 对 \(s\) 在零点求导，便得到
+\[
+  \resultbox{
+    \left.\frac{d}{ds} \big(S^\dagger(s) A S(s)\big)\right|_{s=0}
+      = \frac{i}{\hbar} [G, A]
+  }
+\]
+随着参数 \(s\) 改变，\(A(s)=S^\dagger(s)AS(s)\) 在算子空间中描出一条轨迹，上式给出它在 \(s=0\) 处的切向量.
+若 \(A\) 在这族变换下不变，则对每个 \(s\) 都有 \(A(s)=A\).
+这时轨迹只含 \(A\) 这一个点，变化量 \(A(s)-A\) 恒为零.
+
+例如，把波包向右搬 \(a\)，整个位置分布随之平移. 由 \(T(a)|x\rangle=|x+a\rangle\)，有
+\[
+  T^\dagger(a) X T(a) |x\rangle = (x + a) |x\rangle,
+  \qquad T^\dagger(a) X T(a) = X + a I
+\]
+右侧对 \(a\) 的导数是 \(I\)，左侧在零点的导数由平移生成元 \(P\) 给出，于是
+\[
+  \frac{i}{\hbar} [P, X] = I, \qquad \resultbox{[X, P] = i\hbar I}
+\]
+
+若取 \(A=H(t)\).
+固定 \(t\)，让 \(G\) 生成无穷小变换，考察平均能量沿参数 \(s\) 的变化率.
+再让 \(H(t)\) 生成无穷小时间演化，考察 \(\langle G\rangle\) 随时间的变化率.
+对不显含时间的 \(G\)，有
+\[
+  \left.\frac{d}{ds} \langle S^\dagger(s) H(t) S(s)\rangle\right|_{s=0}
+    = \frac{i}{\hbar} \langle[G, H(t)]\rangle
+    = -\frac{d\langle G\rangle}{dt}
+\]
+负号来自交换对易子里两个算子的次序. 若 \(G\) 生成的是动力学对称变换，左边便对任意态都为零，右边随即给出 \(G\) 守恒.
+
+\section{对称性与量子数}
+
+\pondering{什么是「好量子数」？}\label{pondering:good-quantum-numbers}
+
+我们常用可观测量的本征值或相应的编号来标记本征态，这样的数就叫作「量子数」.
+例如，行波在周长为 \(L\) 的圆环上首尾相接，沿环一周的相位变化只能是 \(2\pi\) 的整数倍.
+这个整数 \(n\) 就标记了动量为 \(p_n=2\pi\hbar n/L\) 的本征态.
+\side{量子数}{想直接拿 \(2\pi\hbar n/L\) 作为量子数？原则上没问题. 不过一般来说，对于量子化的能级，取整数会比较方便.}
+
+现在让系统演化一段时间.
+若初态满足 \(Q|\psi_q\rangle=q|\psi_q\rangle\)，我们关心 \(q\) 在时间演化中是否守恒.
+设 \(Q\) 不显含时间，且对任意 \(t\) 都有 \([Q,H(t)]=0\).
+由上一节的结论，\(Q\) 与时间演化算符对易，于是
+\[
+  \resultbox{
+    Q\,U(t, t_0) |\psi_q\rangle = U(t, t_0) Q |\psi_q\rangle
+      = q\,U(t, t_0) |\psi_q\rangle
+  }
+\]
+从 \(q\) 的本征子空间出发，态就始终留在那个子空间里，不会与其他子空间发生混合.
+这样能随时间演化保留下来的量子数，可以方便且稳定地被用来描述随时间演化的系统的性质，就被称为「好量子数」.
+不过若 \(q\) 简并，同一子空间中的不同本征态仍可在演化中混合.
+
+\section{离散对称性}
+
+\pondering{什么是离散对称性？}\label{pondering:discrete-symmetry}
+
+按第~\ref{pondering:symmetry}~问的说法，若考察的对象是演化规律，对称变换就应把每个解映成同一系统的解.
+例如满足 \(V(x+d)=V(x)\) 的周期势：若 \(\psi(x,t)\) 是一个解，向右平移一个周期得到的 \(\psi(x-d,t)\) 也是解.
+这样的平移量为 \(a=nd\)，\(n\in\mathbb{Z}\).
+恒等变换和最近的非零平移之间隔着一整个周期，这样的平移对称性就是离散的.
+要注意的是，这里讨论的依然是动力学对称性，不变量是时间演化规律.
+
+接下来我们研究两个最简单的离散对称性：空间反演和时间反演.
+
+\pondering{把空间做反演会发生什么？}\label{pondering:spatial-inversion}
+
+对一维无自旋粒子，在坐标表象下，空间反演写作
+\[
+  \resultbox{(\Pi\psi)(x,t) = \psi(-x,t)}
+\]
+位置和动量一同反号，哈密顿量 \(H=P^2/(2m)+V(x)\) 经反演变为
+\[
+  \Pi^\dagger H\Pi = \frac{P^2}{2m} + V(-x)
+\]
+若 \(V(-x)=V(x)\)，便有 \([H,\Pi]=0\)，每段运动的镜像仍是同一势阱中的合法运动.
+记 \(U=U(t,t_0)\)，第~\ref{pondering:symmetry-conservation}~问的双向等式给出
+\[
+  \resultbox{
+    \Pi^\dagger U\Pi = U
+    \quad\Longleftrightarrow\quad
+    U^\dagger \Pi U = \Pi
+  }
+\]
+左式描述演化规律在空间反演下不变，右式则可以给出一个守恒量.
+空间反演是幺正的，做两次反演又回到原态，故 \(\Pi^\dagger=\Pi^{-1}=\Pi\).
+变换算符 \(\Pi\) 本身对应可观测量，我们称之为宇称.
+右式则描述了宇称守恒.
+由 \(\Pi^2=I\)，其本征值 \(\eta=\pm1\) 分别对应坐标表象下的偶、奇波函数，\(\psi(-x)=\eta\psi(x)\).
+即使坐标表象波函数本身没有奇偶性，它的偶、奇分量也各自在原来的子空间中演化，故在具有空间反演对称性的系统中，宇称是好量子数.
+
+\pondering{物理量和算符也有宇称吗？}\label{pondering:parity-operator}
+
+我们早已知道可以把研究量子态的变换，转化成研究算子的变换. 我们也可以用类似的思路考察一下算子的宇称.
+
+对算符 \(A\)，若 \(\Pi^\dagger A\Pi=\sigma_A A\)，就称它为偶算符（\(\sigma_A=+1\)）或奇算符（\(\sigma_A=-1\)）.
+下表以三个位移矢量 \(\mathbf{a},\mathbf{b},\mathbf{c}\) 为例，它们在反演下都变号.
+\[
+  \begin{array}{c|cccc}
+    & \multicolumn{2}{c}{\text{反演下不变}}
+    & \multicolumn{2}{c}{\text{反演下变号}} \\
+    \hline
+    \text{标量} & \text{真标量} & \mathbf{a} \cdot \mathbf{b}
+                & \text{赝标量} & \mathbf{a} \cdot (\mathbf{b} \times \mathbf{c}) \\
+    \text{矢量} & \text{轴矢量} & \mathbf{a} \times \mathbf{b}
+                & \text{极矢量} & \mathbf{a}
+  \end{array}
+\]
+混合积表示有向体积，空间反演翻转取向，因而它是赝标量.
+轨道角动量 \(\mathbf{L}=\mathbf{X}\times\mathbf{P}\) 中的两个极矢量同时变号，\(\mathbf{L}\) 是轴矢量，也称赝矢量.
+
+宇称还可以约束跃迁行为.
+在反演对称的系统中，能量本征态可以选为宇称本征态.
+设初、末态 \(|i\rangle,|f\rangle\) 的宇称分别为 \(\eta_i,\eta_f\).
+对反演符号为 \(\sigma_A\) 的跃迁算符 \(A\)，记 \(A_{fi}=\langle f|A|i\rangle\)，就有
+\[
+  \sigma_A A_{fi} = \langle f|\Pi^\dagger A\Pi|i\rangle = \eta_f\eta_i A_{fi}
+\]
+由此得到跃迁矩阵元非零的必要条件\side{跃迁算符}{如果我们认为跃迁算符不应该把所有态都湮灭掉，那么 \(A\) 的矩阵元就不能全为 \(0\).}
+\[
+  \resultbox{A_{fi} \ne 0 \quad\Longrightarrow\quad \eta_f = \sigma_A\eta_i}
+\]
+偶算符只能连接同宇称的态，奇算符只能连接异宇称的态，这就是「宇称选择定则」.
+对一般的 \(A\)，取 \(A_\pm=(A\pm\Pi^\dagger A\Pi)/2\)，就可分别对它的偶、奇部分应用这条定则.
+
+\pondering{把时间做反演会发生什么？}\label{pondering:time-reversal}
+
+取 \(t=0\) 为反演中心. 让波包沿原路反向运动，在这一刻它仍以 \(x_0\) 为中心，平均动量则由 \(p_0\) 变为 \(-p_0\). 图中的曲线和箭头分别表示位置概率密度和平均动量.
+
+\begin{center}
+  \input{Figures/parity-and-time-reversal}
+\end{center}
+
+记时间反演算符为 \(\Theta\)，则 \(\Theta X\Theta^{-1}=X\)，\(\Theta P\Theta^{-1}=-P\).
+将同一个变换作用在 \([X,P]=\mathrm{i}\hbar\) 上，有
+\[
+  \Theta(\mathrm{i}\hbar)\Theta^{-1} = [X, -P] = -\mathrm{i}\hbar
+\]
+可见，乘在态矢上的 \(\mathrm{i}\) 也必须变号.
+时间反演对叠加系数取复共轭，且满足 \(\langle\Theta\phi|\Theta\psi\rangle=\langle\psi|\phi\rangle\)，这是一个反幺正变换.
+对无自旋粒子，在位置表象中可以取 \((\Theta\psi)(x)=\psi^*(x)\).
+波包的模保持不变，行波分量 \(e^{\mathrm{i} p_0x/\hbar}\) 则变为 \(e^{-\mathrm{i} p_0x/\hbar}\).
+
+整段运动的时间反演写作 \(|\psi_{\mathrm{R}}(t)\rangle=\Theta|\psi(-t)\rangle\)，其中 \(-t\) 是把时间方向进行反演，\(\Theta\) 是把物理过程进行反演\side{反演物理过程}{如果不反演物理过程，只反演时间方向，得到的结果甚至不符合运动学规律. 你会得到一个速度往北冲刺，但是位置在往南跑的粒子.}，在刚才的位置表象中就是
+\[
+  \resultbox{\psi_{\mathrm{R}}(x,t) = \psi^*(x,-t)}
+\]
+
+对 Schrödinger 方程作时间反演，链式法则给出 \(\mathrm{d}(-t)/\mathrm{d}t=-1\). 这个负号与 \(\Theta\) 共轭 \(\mathrm{i}\) 带来的负号相抵.
+反向运动按 \(\Theta H(-t)\Theta^{-1}\) 演化，要使它仍服从原来的方程，就要求
+\[
+  \resultbox{\Theta H(-t)\Theta^{-1} = H(t)}
+\]
+对 \(P^2/(2m)+V(X,t)\) 中的实势，这只要求 \(V(x,-t)=V(x,t)\)，势阱左右不对称也无妨.
+
+若 \(H\) 不显含时间且满足上述条件，反幺正性给出
+\(\Theta e^{-\mathrm{i}\tau H/\hbar} \Theta^{-1} = e^{+\mathrm{i}\tau H/\hbar}\)，即
+\[
+  \resultbox{\Theta U(\tau)\Theta^{-1} = U(-\tau)}
+\]
+时间反演把正向演化对应到反向演化. 但要注意，\(\Theta\) 本身不能对应像宇称算符那样的可观测量. 因此，单凭时间反演对称性，一般得不到相应的守恒量.
