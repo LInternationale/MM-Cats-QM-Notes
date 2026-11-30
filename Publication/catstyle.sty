@@ -24,7 +24,10 @@
   \setlength{\belowdisplayshortskip}{4pt}%
 }
 \setlength{\marginparpush}{9pt}
-\newcommand{\side}[2]{\marginpar{\raggedright\footnotesize\color{black}{\color{accent}\bfseries #1}\par\nobreak\vspace{1pt}#2}}
+\newcommand{\side}[2]{%
+  \marginpar{\parbox[c]{\marginparwidth}{%
+    \raggedright\footnotesize\color{black}%
+    {\color{accent}\bfseries #1}\par\nobreak\vspace{1pt}#2}}}
 % Compare ink bounds at the current sizes, using a representative CJK glyph.
 \newsavebox{\cat@reference}
 \newsavebox{\cat@aligned}
@@ -38,15 +41,17 @@
 \newcommand{\cat@alignbottom}{\cat@alignink{\dp\cat@aligned-\dp\cat@reference}}
 \newcommand{\cat@aligntop}{\cat@alignink{\ht\cat@reference-\ht\cat@aligned}}
 \let\cat@punctsymbol\CJKpunctsymbol
+\newcommand{\cat@alignquote}[2]{%
+  \begingroup\XeTeXinterchartokenstate=0
+  #1{字}{\cat@punctsymbol{#2}}%
+  \endgroup
+  % The raised box hides the glyph from XeTeX. Run its transition to the box boundary (class 4095).
+  \the\XeTeXinterchartoks\XeTeXcharclass`#2 4095 }
 \renewcommand{\CJKpunctsymbol}[1]{%
   \ifx#1「%
-    \begingroup\XeTeXinterchartokenstate=0
-    \cat@aligntop{字}{\cat@punctsymbol{#1}}%
-    \endgroup
+    \cat@alignquote{\cat@aligntop}{#1}%
   \else\ifx#1」%
-    \begingroup\XeTeXinterchartokenstate=0
-    \cat@alignbottom{字}{\cat@punctsymbol{#1}}%
-    \endgroup
+    \cat@alignquote{\cat@alignbottom}{#1}%
   \else
     \cat@punctsymbol{#1}%
   \fi\fi}
@@ -86,7 +91,9 @@
     \addvspace{\ponderingskip}%
   \fi
   \refstepcounter{pondering}%
-  \addcontentsline{toc}{subsection}{\ponderingnumber\quad #1}%
+  \GetTitleString{#1}%
+  \let\@currentlabelname\GetTitleStringResult
+  \addcontentsline{toc}{subsection}{\ponderingnumber\texorpdfstring{\quad}{\space}#1}%
   \noindent{\large\color{accent}\ponderingnumber}\hspace{.5em}{\large\bfseries #1}\par\nobreak\@afterindenttrue\@afterheading
 }
 \setcounter{tocdepth}{3}
